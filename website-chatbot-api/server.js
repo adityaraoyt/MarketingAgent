@@ -8,12 +8,22 @@ app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
 // Health check
+app.get("/", (req, res) => {
+  res.status(200).send("OK - marketing-agent api");
+});
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "website-chatbot-api" });
 });
 
-app.get("/", (req, res) => {
-  res.status(200).send("OK - marketing-agent api");
+app.get("/debug/routes", (req, res) => {
+  const routes = [];
+  app._router.stack.forEach((m) => {
+    if (m.route?.path) {
+      routes.push({ path: m.route.path, methods: m.route.methods });
+    }
+  });
+  res.json(routes);
 });
 
 // Lead endpoint (temporary stub)

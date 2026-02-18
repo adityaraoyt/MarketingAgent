@@ -56,4 +56,4 @@ jobs:
           app-name: 'marketing-agent'
           slot-name: 'Production'
           package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_6B14DDC9B00E4C709CD5F85209E7FF52 }}
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISH_PROFILE }}
